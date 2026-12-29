@@ -56,7 +56,7 @@ h2{font-size:36px;background:var(--ink);padding:9px 16px 7px;transform:rotate(-1
 .c{position:relative;background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s;display:flex;flex-direction:column}
 .c:nth-child(3n){transform:rotate(.6deg)}.c:nth-child(4n+1){transform:rotate(-.6deg)}.c:hover{transform:translate(-3px,-4px)}
 .a{aspect-ratio:1/.86;border-bottom:4px solid var(--ink);background:radial-gradient(#0003 26%,transparent 28%) 0 0/9px 9px,linear-gradient(135deg,transparent 58%,#0003 58%),var(--r);display:grid;place-items:center;overflow:hidden}
-.a svg{width:74%;height:88%}.a img{width:100%;height:100%;object-fit:cover}
+.a svg{width:74%;height:88%}.a img{width:100%;height:100%;object-fit:cover}.a .sy{width:74%;height:88%;object-fit:contain}
 .t{padding:10px 12px 13px;display:grid;gap:7px}
 h3{font-size:29px}.k{margin:-5px 0 0;font-size:17px;line-height:1.2}
 .l{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.l .num{font-size:38px}.l span{font-size:17px;font-weight:700}
@@ -75,41 +75,17 @@ footer a{color:var(--sun)}
 <button id="d" type="button" aria-label="Reihenfolge umkehren">Aufsteigend</button>
 </div></div>
 <main><div class="in" id="list" aria-live="polite"></div></main>
-<footer><div class="in"><ul class="r" id="leg"></ul><p>Inoffizielles Fanprojekt, nicht mit Gearbox oder 2K verbunden. Borderlands und die Charakternamen gehören ihren Rechteinhabern.</p><p>Charakterbilder von <a href="https://www.platesandoatcakes.com/borderlands" rel="noopener">Plates &amp; Oatcakes</a>.</p></div></footer>
+<footer><div class="in"><ul class="r" id="leg"></ul><p>Inoffizielles Fanprojekt, nicht mit Gearbox oder 2K verbunden. Borderlands und die Charakternamen gehören ihren Rechteinhabern.</p><p>Charakterbilder von <a href="https://www.platesandoatcakes.com/borderlands" rel="noopener">Plates &amp; Oatcakes</a>. Klassensymbole von Lorc und Delapouite, <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, angepasst.</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 // Farbstufen wie bei Beute: [ab Prozent, Name, Farbe]
 const RAR=[[100,'Maximallevel','#ff9a1f'],[75,'ab 75 %','#a95bd6'],[50,'ab 50 %','#3f8fe0'],[25,'ab 25 %','#59b03c'],[0,'unter 25 %','#e4dccb']];
-// Eigene Klassensymbole, Raster 64x64. Greifen, solange kein Avatar eingetragen ist.
-const W='#fff3d6',S='#d9501e',G='#8b8579',Y='#ffc21a',p=(d,f=W)=>`<path fill="${f}" d="${d}"/>`,o=(x,y,r,f=W)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
-const I={
-siren:p('M32 6q20 14 18 34q-2 18-18 18t-18-18q0-10 8-16q0 8 5 9q8-10 5-27z',S)+p('M33 34q10 8 7 15q-3 6-9 6t-8-7q0-6 5-8q2 4 4 3q3-4 1-9z',Y),
-berserker:p('M14 26q0-7 7-7q1-6 8-5q5-4 9 1q8-1 9 7q6 2 5 10q0 14-10 17v7H23v-8q-9-6-9-22z')+p('M23 49h19v8H23z',S)+p('M27 19v12M37 18v12M46 24v9M16 34h18q5 2 1 7h-9','none'),
-hunter:o(32,32,20)+o(32,32,11,S)+p('M32 4v18M32 42v18M4 32h18M42 32h18','none'),
-soldier:p('M32 6l22 8v18q0 18-22 27q-22-9-22-27V14z',G)+p('M32 6l22 8v18q0 18-22 27z',S)+p('M27 20h10v8h8v10h-8v9H27v-9h-8V28h8z'),
-commando:p('M26 38h12l12 19H14z',G)+p('M16 16h26v22H16z',S)+p('M42 19h18v6H42zM42 29h18v6H42z')+o(27,27,5,Y),
-mechromancer:p('M37 4L13 36h16l-4 24l26-34H34z',Y),
-psycho:p('M29 26h7v34h-7z','#7a4a2b')+o(32,23,18,G)+p('M32 1l5 9h-10zM54 23l-9 5V18zM10 23l9-5v10zM48 7l-3 10-7-7zM16 7l10 3-7 7zM48 39l-10-3 7-7zM16 39l3-10 7 7z')+o(32,23,5,S),
-gunzerker:p('M4 14h32v10H20l-3 14H8l2-14H4z')+p('M60 30H28v10h16l3 14h9l-2-14h6z',S),
-assassin:p('M54 4l5 1-1 6-32 34-7-7z')+p('M54 4L22 41l-3-3z',G)+p('M13 34l17 17-4 4-17-17z',S)+p('M16 44l5 5-10 11-6-6z','#7a4a2b'),
-gladiator:o(32,32,26,S)+o(32,32,17)+o(32,32,7,Y)+p('M32 6v9M32 49v9M6 32h9M49 32h9','none'),
-baroness:p('M32 4v56M8 18l48 28M56 18L8 46M24 9l8 8 8-8M24 55l8-8 8 8M9 28l10-3-2-10M55 36l-10 3 2 10M55 28l-10-3 2-10M9 36l10 3-2 10','none')+p('M32 22l9 5v10l-9 5-9-5V27z','#8fd3ea'),
-fragtrap:p('M27 4h10l2 8 7 4 8-3 5 9-6 6v8l6 6-5 9-8-3-7 4-2 8H27l-2-8-7-4-8 3-5-9 6-6v-8l-6-6 5-9 8 3 7-4z',Y)+o(32,32,10),
-doppelganger:p('M10 10h30v24q0 14-15 18Q10 48 10 34z',G)+p('M24 16h30v24q0 14-15 18q-15-4-15-18z')+p('M30 28h7M43 28h7M32 42q8 6 14 0','none'),
-lawbringer:p('M32 4l8 17 19 2-14 13 4 19-17-9-17 9 4-19L5 23l19-2z',Y)+o(32,32,7),
-enforcer:p('M4 26h20l4-6h8l4 6h20v8H40l-3 8H27l-3-8H4z',G)+o(13,20,8)+o(51,20,8)+o(32,31,5,S)+p('M27 42l-6 12M37 42l6 12','none'),
-beastmaster:p('M32 30q12 0 16 14q2 12-9 11q-7-3-14 0q-11 1-9-11q4-14 16-14z',S)+o(12,28,6)+o(25,15,7)+o(40,15,7)+o(53,28,6),
-gunner:p('M10 24h8V10h10v14h8V10h10v14h8v34H10z',G)+p('M10 40h44v18H10z',S)+o(20,49,4,Y)+o(32,49,4,Y)+o(44,49,4,Y),
-operative:p('M32 8l24 12v24L32 56 8 44V20z',G)+p('M18 26h28v14H18z','#8fd3ea')+p('M22 36l8-7M31 37l9-8','none')+p('M50 6h8M54 2v8','none'),
-'eigene klasse':p('M32 3l25 15v28L32 61 7 46V18z',S)+p('M32 16l15 26H17z')+p('M32 3v13M7 18l25-2 25 2M7 46l10-4M57 46l-10-4M32 61L17 42M32 61l15-19M7 18l10 24M57 18L47 42','none'),
-forgeknight:p('M28 26h8v34h-8z','#7a4a2b')+p('M10 8h38l8 8v12H10z',G)+p('M10 8h12v20H10z',S),
-rogue:p('M8 16l26-8 10 38-26 8z')+p('M28 12h28v42H28z',S)+p('M42 21l9 12-9 12-9-12z'),
-gravitar:o(32,32,14,S)+p('M4 38q28 20 56-12q3-8-10-5q8 2-4 9q-18 12-30 8q-9-2-1-8q-11 4-11 8z',Y)+o(52,11,5),
-hacker:p('M6 10h52v36H6z',G)+p('M11 15h42v26H11z','#234')+`<path fill="none" stroke="#9fe06a" d="M17 21l7 6-7 7M29 34h12"/>`+p('M18 54h28v5H18z',S),
-'exo-soldier':p('M22 6h20l4 14-6 16 4 22H20l4-22-6-16z',G)+p('M25 12h14l2 9-9 9-9-9z',S)+p('M10 18l8 4-2 16-8-4zM54 18l-8 4 2 16 8-4z')
-};
-const emblem=k=>`<svg viewBox="-2 -2 68 68" stroke="#17110c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${I[k.toLowerCase()]||p('M32 6l22 8v18q0 18-22 27q-22-9-22-27V14z')}</svg>`;
+// Bildquellen der Reihe nach: Avatar aus der CSV, Klassensymbol aus klassen/, neutraler Schild
+const SCHILD='<svg viewBox="-2 -2 68 68" fill="#fff3d6" stroke="#17110c" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M32 6l22 8v18q0 18-22 27q-22-9-22-27V14z"/></svg>';
+const symbol=k=>`klassen/${encodeURIComponent(k.toLowerCase().replace(/\s+/g,'-'))}.svg`;
+const bild=a=>{const{src,k,n}=a.dataset,q=[src,k].filter(Boolean);(function next(){const u=q.shift();if(!u){a.innerHTML=SCHILD;return}
+ const i=new Image();if(u===k){i.className='sy';i.alt=''}else i.alt=n;i.onload=()=>a.replaceChildren(i);i.onerror=next;i.src=u})()};
 
 // CSV mit Komma oder Semikolon, Anführungszeichen erlaubt
 const csv=t=>{t=t.replace(/^\uFEFF/,'');const sep=t.split('\n')[0].includes(';')?';':',';const rows=[[]];let f='',q=false;
@@ -120,7 +96,7 @@ const rar=x=>RAR.find(r=>x.pct>=r[0]);
 $('leg').innerHTML=RAR.map(r=>`<li style="--r:${r[2]}"><i></i>${r[1]}</li>`).join('');
 
 let all=[],games=[],desc=false;
-const card=x=>`<article class="c ${x.level?'':'none'}" style="--r:${rar(x)[2]}"><div class="a" data-src="${esc(x.avatar)}" data-n="${esc(x.name)}">${emblem(x.klasse)}</div>${x.done?'<div class="m">Max!</div>':''}<div class="t"><h3>${esc(x.name)}</h3><p class="k">${esc(x.klasse)}${$('g').value==='spiel'?'':'<br>'+esc(x.g.titel)}</p><div class="l">${x.level?`<b class="num">${x.level}</b><span>von ${x.max}</span>`:'<b class="num">–</b><span>offen</span>'}</div><div class="bar"><i style="width:${x.pct}%"></i></div></div></article>`;
+const card=x=>`<article class="c ${x.level?'':'none'}" style="--r:${rar(x)[2]}"><div class="a" data-src="${esc(x.avatar)}" data-k="${esc(symbol(x.klasse))}" data-n="${esc(x.name)}"></div>${x.done?'<div class="m">Max!</div>':''}<div class="t"><h3>${esc(x.name)}</h3><p class="k">${esc(x.klasse)}${$('g').value==='spiel'?'':'<br>'+esc(x.g.titel)}</p><div class="l">${x.level?`<b class="num">${x.level}</b><span>von ${x.max}</span>`:'<b class="num">–</b><span>offen</span>'}</div><div class="bar"><i style="width:${x.pct}%"></i></div></div></article>`;
 const status=x=>x.done?'Maximallevel':x.level?'Unterwegs':'Noch nicht angelegt';
 function draw(){
  const q=$('q').value.trim().toLowerCase(),g=$('g').value,s=$('s').value;
@@ -132,7 +108,7 @@ function draw(){
  $('list').innerHTML=order.map(n=>{const c=xs.filter(x=>of(x)===n);if(!c.length)return'';
   const m=c.filter(x=>x.done).length,info=g==='spiel'?`${c[0].g.jahr}, Maximallevel ${c[0].max}, ${m} von ${c.length} fertig`:c.length===1?'1 Charakter':c.length+' Charaktere';
   return`<section><div class="gh"><h2>${esc(n||'Alle Charaktere')}</h2><span>${info}</span></div><div class="grid">${c.map(card).join('')}</div></section>`}).join('')||'<p class="msg">Kein Treffer. Versuch es mit einem anderen Namen oder einer Klasse.</p>';
- document.querySelectorAll('.a[data-src]:not([data-src=""])').forEach(a=>{const i=new Image();i.alt=a.dataset.n;i.onload=()=>a.replaceChildren(i);i.src=a.dataset.src});
+ document.querySelectorAll('.a').forEach(bild);
  $('d').textContent=desc?'Absteigend':'Aufsteigend';
  try{localStorage.setItem('mlj',JSON.stringify([g,s,desc]))}catch{}
 }
