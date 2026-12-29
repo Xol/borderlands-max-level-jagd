@@ -36,6 +36,7 @@ Die Nennungen im Footer gehören zur Nutzungserlaubnis und bleiben, solange das 
 - `klassen/`: Lorc und Delapouite, [game-icons.net](https://game-icons.net), CC BY 3.0, angepasst.
 - `banner/tag.webp`: Jovial Joystick, CC BY 2.0, bearbeitet.
 - `banner/nacht.webp`: K-putt, CC BY-NC 2.0, bearbeitet.
+- `vorschau.jpg`: enthält Charakterbilder von Plates & Oatcakes, Angaben wie bei `avatars/`.
 - `fonts/`: SIL Open Font License, Lizenztexte liegen bei.
 - Spielmaterial: Laut [Richtlinie von 2K](https://support.2k.com/hc/articles/201335153) nur nicht-kommerziell und ohne Story-Spoiler. Werbung, Verkauf und bezahlte Mitgliedschaften scheiden damit aus.
 
