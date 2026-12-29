@@ -3,8 +3,10 @@
 <title>Max-Level-Jagd</title>
 <meta name="claude:search" content="Sammelübersicht aller spielbaren Borderlands-Charaktere mit Avatar, Level und Fortschritt bis zum Maximallevel. Man kann suchen, gruppieren und sortieren. Comic-Look mit dicken Tuschelinien, Rasterpunkten und Wüstenpanorama. Auch: Vault-Hunter-Tracker, Level-Tracker, Fanprojekt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow+Condensed:wght@500;700&display=swap">
 <style>
+@font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(fonts/bangers-400.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
 :root{--ink:#17110c;--paper:#fff3d6;--sun:#ffc21a;--rust:#d9501e;--ground:#8f3d1c}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;color-scheme:light;background:var(--ground);color:var(--ink);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
@@ -38,7 +40,7 @@ h1{font-size:clamp(46px,8vw,84px);align-self:flex-start;color:var(--paper);-webk
 <path fill="#5d7a35" d="M520 372v-82q0-15 14-15t14 15v22h12v-20q0-9 8-9t8 9v36h-28v44zM520 340h-22v-32q0-8 8-8t8 8v18h6z"/>
 </svg>
 <div class="in"><h1>Max-Level-Jagd</h1>
-<div class="sign"><div class="num"><span id="done">–</span> <small id="of"></small></div><p>auf Maximallevel</p><div class="bar"><i id="tot" style="width:0"></i></div><p class="hint"><span id="sum"></span> Die Level sind Beispielwerte.</p></div></div>
+<div class="sign"><div class="num"><span id="done">–</span> <small id="of"></small></div><p>auf Maximallevel</p><div class="bar"><i id="tot" style="width:0"></i></div><p class="hint"><span id="sum"></span></p></div></div>
 </header>
 <style>
 .tools{background:var(--ink);color:var(--paper)}
