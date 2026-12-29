@@ -3,42 +3,36 @@
 <title>Max-Level-Jagd</title>
 <meta name="claude:search" content="Sammelübersicht aller spielbaren Borderlands-Charaktere mit Avatar, Level und Fortschritt bis zum Maximallevel. Man kann suchen, gruppieren und sortieren. Comic-Look mit dicken Tuschelinien, Rasterpunkten und Wüstenpanorama. Auch: Vault-Hunter-Tracker, Level-Tracker, Fanprojekt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Vor dem ersten Zeichnen setzen, sonst blitzt kurz der falsche Modus auf. Ohne eigene Wahl gilt die Systemeinstellung.
+{const w=matchMedia('(prefers-color-scheme:dark)');let v=null;try{v=localStorage.getItem('mlj-modus')}catch{}
+document.documentElement.dataset.modus=v==='tag'||v==='nacht'?v:w.matches?'nacht':'tag'}
+</script>
 <style>
 @font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(fonts/bangers-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
-:root{--ink:#17110c;--paper:#fff3d6;--sun:#ffc21a;--rust:#d9501e;--ground:#8f3d1c}
+:root{--ink:#17110c;--paper:#fff3d6;--sun:#ffc21a;--rust:#d9501e;--ground:#8f3d1c;
+--karte:var(--paper);--text:var(--ink);--punkt:#a84c25;--spur:#cdb98f;--banner:url(banner/tag.webp) 40% 50%;color-scheme:light}
+:root[data-modus=nacht]{--ink:#070a12;--ground:#14203a;--karte:#26334d;--text:var(--paper);--punkt:#1d2c4e;--spur:#46546f;--banner:url(banner/nacht.webp) 50% 85%;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;color-scheme:light;background:var(--ground);color:var(--ink);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);font:500 18px/1.4 "Barlow Condensed","Arial Narrow",sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:Bangers,Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.02em}
 .in{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 :focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:relative;background:var(--sun);border-bottom:5px solid var(--ink);overflow:hidden}
-header>svg{position:absolute;inset:0;width:100%;height:100%}
-header .in{position:relative;padding-block:26px 34px;min-height:300px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
+header{background:radial-gradient(#0004 24%,transparent 26%) 0 0/7px 7px,var(--banner)/cover var(--ground);border-bottom:5px solid var(--ink);overflow:hidden}
+header .in{padding-block:26px 34px;min-height:300px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:flex-end}
 h1{font-size:clamp(46px,8vw,84px);align-self:flex-start;color:var(--paper);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill;transform:rotate(-2deg);padding:6px}
-.sign{background:var(--paper);border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 20px;width:min(100%,370px);transform:rotate(1deg)}
+.sign{background:var(--karte);border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 20px;width:min(100%,370px);transform:rotate(1deg)}
 .sign .num{font-size:60px}.sign .num small{font-size:28px}
 .sign p{margin:4px 0 8px;font-weight:700}
-.bar{height:16px;border:3px solid var(--ink);background:#cdb98f}.bar i{display:block;height:100%;background:var(--r,var(--rust))}
+.bar{height:16px;border:3px solid var(--ink);background:var(--spur)}.bar i{display:block;height:100%;background:var(--r,var(--rust))}
 .sign .hint{margin:8px 0 0;font-size:16px;font-weight:500}
 </style>
 <header>
-<svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true" stroke="#17110c" stroke-width="5" stroke-linejoin="round">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff9d1c"/><stop offset="1" stop-color="#ffe07a"/></linearGradient>
-<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="6" cy="6" r="2.6" fill="#d9501e" stroke="none"/></pattern></defs>
-<path fill="url(#sky)" stroke="none" d="M0 0h1200v420H0z"/><path fill="url(#dots)" stroke="none" opacity=".45" d="M0 0h1200v90Q700 170 0 70z"/>
-<g transform="translate(92 100) scale(.8)"><circle cx="650" cy="150" r="96" fill="#fff3d6"/><path stroke="none" fill="#eebf7c" d="M700 72a93 93 0 0 1-88 162a93 93 0 0 0 88-162z"/><path fill="none" stroke-width="4" d="M600 112q18-14 34 0M668 176q14 12 30 0M612 178q8 8 18 3"/></g>
-<path fill="#f0a04b" d="M0 262l70-8 22-70 120-8 26 66 120 10 40-40 70 2 30 52 180 6 60-56 96-6 28 54 120-4 34-86 130 4 24 80 90 4v158H0z"/>
-<path fill="#c9672c" d="M0 318l120-14 40-60 90-4 34 62 200 16 180-10 60-34 110 0 46 40 180-14 140 24v96H0z"/>
-<path fill="none" stroke-width="3" d="M176 262l-10 34M204 256l4 34M238 258l12 38M744 288l-12 24M790 288l4 30M110 200l-10 40M150 196l2 34M1010 184l-8 44M1050 186l4 40"/>
-<g><path fill="#7a4a2b" d="M838 360V250h112v110z"/><path fill="#d9501e" d="M824 252l70-44 74 40-4 14z"/><path fill="#17110c" d="M876 360v-62h34v62z"/><path fill="#ffc21a" d="M920 276h20v22h-20z"/><path fill="none" d="M930 226v-92M912 152h36M918 170h24"/><path fill="none" stroke-width="3" d="M856 262v90M966 356l30-60"/></g>
-<path fill="#8f3d1c" d="M0 372q180-34 420-12t460-6q200-12 320 10v56H0z"/>
-<path fill="#5d7a35" d="M520 372v-82q0-15 14-15t14 15v22h12v-20q0-9 8-9t8 9v36h-28v44zM520 340h-22v-32q0-8 8-8t8 8v18h6z"/>
-</svg>
 <div class="in"><h1>Max-Level-Jagd</h1>
 <div class="sign"><div class="num"><span id="done">–</span> <small id="of"></small></div><p>auf Maximallevel</p><div class="bar"><i id="tot" style="width:0"></i></div><p class="hint"><span id="sum"></span></p></div></div>
 </header>
@@ -46,14 +40,17 @@ h1{font-size:clamp(46px,8vw,84px);align-self:flex-start;color:var(--paper);-webk
 .tools{background:var(--ink);color:var(--paper)}
 .tools .in{display:flex;flex-wrap:wrap;gap:12px 20px;padding-block:14px;align-items:end}
 .tools label{display:grid;gap:3px;flex:1 1 150px;font-size:16px}
-.tools input,.tools select,.tools button{font:700 18px "Barlow Condensed","Arial Narrow",sans-serif;height:46px;border:3px solid var(--paper);border-radius:0;background:var(--paper);color:var(--ink);padding:0 10px;width:100%}
-.tools button{flex:0 1 170px;background:var(--sun);border-color:var(--sun);cursor:pointer}
-main{padding-block:10px 50px;min-height:50vh;background:radial-gradient(#a84c25 22%,transparent 24%) 0 0/14px 14px}
+.tools input,.tools select,.tools button{font:700 18px "Barlow Condensed","Arial Narrow",sans-serif;height:46px;border:3px solid var(--paper);border-radius:0;background:var(--karte);color:var(--text);padding:0 10px;width:100%}
+.tools button{flex:0 1 150px;background:var(--sun);border-color:var(--sun);color:var(--ink);cursor:pointer}
+.tools #modus{background:none;border-color:var(--paper);color:var(--paper)}
+.tools ::placeholder{color:inherit;opacity:.7}
+@media (max-width:600px){.tools #modus{flex-grow:1}}
+main{padding-block:10px 50px;min-height:50vh;background:radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/14px 14px}
 .gh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:34px 0 16px;color:var(--paper)}
 h2{font-size:36px;background:var(--ink);padding:9px 16px 7px;transform:rotate(-1deg)}
 .gh span{font-weight:700;background:var(--ground);padding:2px 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(152px,46%),1fr));gap:20px 18px}
-.c{position:relative;background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s;display:flex;flex-direction:column}
+.c{position:relative;background:var(--karte);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink);transition:transform .12s;display:flex;flex-direction:column}
 .c:nth-child(3n){transform:rotate(.6deg)}.c:nth-child(4n+1){transform:rotate(-.6deg)}.c:hover{transform:translate(-3px,-4px)}
 .a{aspect-ratio:1/.86;border-bottom:4px solid var(--ink);background:radial-gradient(#0003 26%,transparent 28%) 0 0/9px 9px,linear-gradient(135deg,transparent 58%,#0003 58%),var(--r);display:grid;place-items:center;overflow:hidden}
 .a svg{width:74%;height:88%}.a img{width:100%;height:100%;object-fit:cover}.a .sy{width:74%;height:88%;object-fit:contain}
@@ -62,7 +59,7 @@ h3{font-size:29px}.k{margin:-5px 0 0;font-size:17px;line-height:1.2}
 .l{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.l .num{font-size:38px}.l span{font-size:17px;font-weight:700}
 .m{position:absolute;top:10px;right:-9px;background:var(--rust);color:#fff;border:4px solid var(--ink);font:30px/1 Bangers,Impact,sans-serif;padding:5px 12px 2px;transform:rotate(7deg)}
 .none .a{filter:grayscale(1);opacity:.75}
-.msg{background:var(--paper);border:4px solid var(--ink);padding:16px;margin-top:30px}
+.msg{background:var(--karte);border:4px solid var(--ink);padding:16px;margin-top:30px}
 footer{background:var(--ink);color:var(--paper);padding-block:24px;font-size:17px}
 footer p{margin:0 0 12px;max-width:70ch}
 footer a{color:var(--sun)}
@@ -73,12 +70,20 @@ footer a{color:var(--sun)}
 <label for="g">Gruppieren<select id="g"><option value="spiel">Nach Spiel</option><option value="status">Nach Status</option><option value="klasse">Nach Klasse</option><option value="">Keine Gruppen</option></select></label>
 <label for="s">Sortieren<select id="s"><option value="name">Name</option><option value="spiel">Spiel</option><option value="level">Level</option><option value="pct">Fortschritt</option></select></label>
 <button id="d" type="button" aria-label="Reihenfolge umkehren">Aufsteigend</button>
+<button id="modus" type="button">Nachtmodus</button>
 </div></div>
 <main><div class="in" id="list" aria-live="polite"></div></main>
-<footer><div class="in"><ul class="r" id="leg"></ul><p>Inoffizielles Fanprojekt, nicht mit Gearbox oder 2K verbunden. Borderlands und die Charakternamen gehören ihren Rechteinhabern.</p><p>Charakterbilder von <a href="https://www.platesandoatcakes.com/borderlands" rel="noopener">Plates &amp; Oatcakes</a>. Klassensymbole von Lorc und Delapouite, <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, angepasst.</p></div></footer>
+<footer><div class="in"><ul class="r" id="leg"></ul><p>Inoffizielles Fanprojekt, nicht mit Gearbox oder 2K verbunden. Borderlands und die Charakternamen gehören ihren Rechteinhabern.</p><p>Charakterbilder von <a href="https://www.platesandoatcakes.com/borderlands" rel="noopener">Plates &amp; Oatcakes</a>. Klassensymbole von Lorc und Delapouite, <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" rel="noopener license">CC BY 3.0</a>, angepasst.</p><p>Bannerbilder, beide bearbeitet: am Tag <a href="https://www.flickr.com/photos/117054957@N06/14347589082" rel="noopener">„borderlands2-0002“</a> von Jovial Joystick, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC BY 2.0</a>, bei Nacht <a href="https://www.flickr.com/photos/k_putt/13918315158/" rel="noopener">„Borderlands 2“</a> von K-putt, <a href="https://creativecommons.org/licenses/by-nc/2.0/" rel="noopener license">CC BY-NC 2.0</a>.</p></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Tag und Nacht: Wer das wählt, was das System vorgibt, folgt wieder dem System
+const dunkel=matchMedia('(prefers-color-scheme:dark)'),system=()=>dunkel.matches?'nacht':'tag';
+const modus=m=>{document.documentElement.dataset.modus=m;$('modus').textContent=m==='nacht'?'Tagmodus':'Nachtmodus'};
+modus(document.documentElement.dataset.modus);
+$('modus').onclick=()=>{const m=document.documentElement.dataset.modus==='nacht'?'tag':'nacht';modus(m);
+ try{m===system()?localStorage.removeItem('mlj-modus'):localStorage.setItem('mlj-modus',m)}catch{}};
+dunkel.onchange=()=>{let v=null;try{v=localStorage.getItem('mlj-modus')}catch{}if(!v)modus(system())};
 // Farbstufen wie bei Beute: [ab Prozent, Name, Farbe]
 const RAR=[[100,'Maximallevel','#ff9a1f'],[75,'ab 75 %','#a95bd6'],[50,'ab 50 %','#3f8fe0'],[25,'ab 25 %','#59b03c'],[0,'unter 25 %','#e4dccb']];
 // Bildquellen der Reihe nach: Avatar aus der CSV, Klassensymbol aus klassen/, neutraler Schild
