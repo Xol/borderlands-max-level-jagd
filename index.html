@@ -80,7 +80,7 @@ footer a{color:var(--sun)}
 </style>
 <div class="tools"><div class="in">
 <label for="q">Suche<input id="q" type="search" placeholder="Name oder Klasse"></label>
-<label for="g">Gruppieren<select id="g"><option value="spiel">Nach Spiel</option><option value="status">Nach Status</option><option value="klasse">Nach Klasse</option><option value="">Keine Gruppen</option></select></label>
+<label for="g">Gruppieren<select id="g"><option value="spiel">Nach Spiel</option><option value="status">Nach Status</option><option value="">Keine Gruppen</option></select></label>
 <label for="s">Sortieren<select id="s"><option value="name">Name</option><option value="spiel">Spiel</option><option value="level">Level</option><option value="pct">Fortschritt</option></select></label>
 <button id="d" type="button" aria-label="Reihenfolge umkehren">Aufsteigend</button>
 <button id="modus" type="button">Nachtmodus</button>
@@ -115,14 +115,14 @@ $('leg').innerHTML=RAR.map(r=>`<li style="--r:${r[2]}"><i></i>${r[1]}</li>`).joi
 
 let all=[],games=[],desc=false;
 const card=x=>`<article class="c ${x.level?'':'none'}" style="--r:${rar(x)[2]}"><div class="a" data-src="${esc(x.avatar)}" data-k="${esc(symbol(x.klasse))}" data-n="${esc(x.name)}"></div>${x.done?'<div class="m">Max!</div>':''}<div class="t"><h3>${esc(x.name)}</h3><p class="k">${esc(x.klasse)}${$('g').value==='spiel'?'':'<br>'+esc(x.g.titel)}</p><div class="l">${x.level?`<b class="num">${x.level}</b><span>von ${x.max}</span>`:'<b class="num">–</b><span>offen</span>'}</div><div class="bar"><i style="width:${x.pct}%"></i></div></div></article>`;
-const status=x=>x.done?'Maximallevel':x.level?'Unterwegs':'Noch nicht angelegt';
+const status=x=>x.done?'Maximallevel':x.level?'Unterwegs':'Offen';
 function draw(){
  const q=$('q').value.trim().toLowerCase(),g=$('g').value,s=$('s').value;
  const nm=(a,b)=>a.name.localeCompare(b.name,'de',{numeric:true});
  const key={name:nm,spiel:(a,b)=>a.gi-b.gi,level:(a,b)=>a.level-b.level,pct:(a,b)=>a.pct-b.pct}[s];
  const xs=all.filter(x=>(x.name+' '+x.klasse+' '+x.g.titel).toLowerCase().includes(q)).sort((a,b)=>(desc?-1:1)*key(a,b)||nm(a,b)||a.gi-b.gi);
- const order=g==='spiel'?games.map(x=>x.titel):g==='status'?['Maximallevel','Unterwegs','Noch nicht angelegt']:g==='klasse'?[...new Set(all.map(x=>x.klasse))].sort((a,b)=>a.localeCompare(b,'de')):[''];
- const of=x=>g==='spiel'?x.g.titel:g==='status'?status(x):g==='klasse'?x.klasse:'';
+ const order=g==='spiel'?games.map(x=>x.titel):g==='status'?['Maximallevel','Unterwegs','Offen']:[''];
+ const of=x=>g==='spiel'?x.g.titel:g==='status'?status(x):'';
  $('list').innerHTML=order.map(n=>{const c=xs.filter(x=>of(x)===n);if(!c.length)return'';
   const m=c.filter(x=>x.done).length,info=g==='spiel'?`${c[0].g.jahr}, Maximallevel ${c[0].max}, ${m} von ${c.length} fertig`:c.length===1?'1 Charakter':c.length+' Charaktere';
   return`<section><div class="gh"><h2>${esc(n||'Alle Charaktere')}</h2><span>${info}</span></div><div class="grid">${c.map(card).join('')}</div></section>`}).join('')||'<p class="msg">Kein Treffer. Versuch es mit einem anderen Namen oder einer Klasse.</p>';
