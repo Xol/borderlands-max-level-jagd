@@ -25,6 +25,10 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Danach [localhost:8000](http://localhost:8000) öffnen.
 
+## Lizenz
+
+Der Code steht unter der [MIT-Lizenz](LICENSE). Sie gilt nicht für Bilder, Symbole und Schriften in `avatars/`, `banner/`, `klassen/` und `fonts/` sowie `vorschau.jpg`. Dafür gelten die Angaben im nächsten Abschnitt.
+
 ## Bilder und Rechte
 
 Inoffizielles, nicht-kommerzielles Fanprojekt, nicht mit Gearbox oder 2K verbunden. Borderlands und die Charakternamen gehören ihren Rechteinhabern.

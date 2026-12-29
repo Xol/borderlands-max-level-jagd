@@ -31,6 +31,7 @@ Lokal starten, weil `fetch` einen Webserver braucht:
 
 Die Nennungen im Footer gehören zur Nutzungserlaubnis und bleiben, solange das jeweilige Material verwendet wird.
 
+- Code: MIT, siehe `LICENSE`. Das übrige Material in dieser Liste ist davon ausgenommen.
 - `avatars/`: [Plates & Oatcakes](https://www.platesandoatcakes.com/borderlands), laut Webseite frei nutzbar.
 - `klassen/`: Lorc und Delapouite, [game-icons.net](https://game-icons.net), CC BY 3.0, angepasst.
 - `banner/tag.webp`: Jovial Joystick, CC BY 2.0, bearbeitet.
