@@ -1,6 +1,6 @@
 # Max-Level-Jagd
 
-Alle spielbaren Charaktere der Borderlands-Reihe und unser Weg, jeden davon auf das Maximallevel zu bringen. Jeder Spieler hat eine eigene Ansicht mit eigener Adresse, zum Beispiel `bl.nerdbau.de/?spieler=andre`.
+Alle spielbaren Charaktere der Borderlands-Reihe und unser Weg, jeden davon auf das Maximallevel zu bringen. Jeder Spieler hat eine eigene Ansicht mit eigener Adresse, zum Beispiel `bl.nerdbau.de/?spieler=andre`. Die Rangliste vergleicht alle nach der Summe ihrer Level.
 
 **Zur Seite: [bl.nerdbau.de](https://bl.nerdbau.de/)**
 

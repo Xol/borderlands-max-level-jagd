@@ -24,6 +24,7 @@ Lokal starten, weil `fetch` einen Webserver braucht:
 
 - Werte aus den CSVs vor der Ausgabe mit `esc()` escapen. Der Parser akzeptiert Komma und Semikolon.
 - Der Spieler steht in der Adresse (`?spieler=andre`). Neue Spieler brauchen eine Zeile in `spieler.csv` und eine Datei in `level/`, die `id` in Kleinbuchstaben.
+- Rangliste (`?ansicht=rangliste`): Es zählt die Summe aller Level, bei Gleichstand die Zahl der Charaktere auf Maximallevel. Ist beides gleich, wird der Platz geteilt.
 - Jeder Charakter hat je Spieler genau eine Karte. Bei mehreren Spielständen zählt das höchste Level.
 - Bildquelle je Karte: Avatar aus der CSV, sonst Klassensymbol, sonst neutraler Schild.
 - Farben als Variablen in `:root` und `:root[data-modus=nacht]` pflegen und jede Änderung an der Optik in beiden Modi prüfen.

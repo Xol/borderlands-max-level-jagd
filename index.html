@@ -58,12 +58,14 @@ h1{font-size:clamp(46px,8vw,84px);align-self:flex-start;color:var(--paper);-webk
 .spieler a{font:26px/1 Bangers,Impact,sans-serif;letter-spacing:.02em;color:var(--paper);text-decoration:none;border:3px solid var(--paper);padding:9px 16px 7px}
 .spieler a:hover{text-decoration:underline}
 .spieler a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
+.spieler .rang{margin-left:auto}
+.tools.nur-modus label,.tools.nur-modus #d{display:none}
 .tools label{display:grid;gap:3px;flex:1 1 150px;font-size:16px}
 .tools input,.tools select,.tools button{font:700 18px "Barlow Condensed","Arial Narrow",sans-serif;height:46px;border:3px solid var(--paper);border-radius:0;background:var(--karte);color:var(--text);padding:0 10px;width:100%}
 .tools button{flex:0 1 150px;background:var(--sun);border-color:var(--sun);color:var(--ink);cursor:pointer}
 .tools #modus{background:none;border-color:var(--paper);color:var(--paper)}
 .tools ::placeholder{color:inherit;opacity:.7}
-@media (max-width:600px){.tools #modus{flex-grow:1}.spieler{gap:8px}.spieler a{flex:1 0 auto;text-align:center;font-size:22px;padding-inline:8px}}
+@media (max-width:600px){.tools #modus{flex-grow:1}.spieler{gap:8px}.spieler .rang{margin-left:0}.spieler a{flex:1 0 auto;text-align:center;font-size:22px;padding-inline:8px}}
 main{padding-block:10px 50px;min-height:50vh;background:radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/14px 14px}
 .gh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:34px 0 16px;color:var(--paper)}
 h2{font-size:36px;background:var(--ink);padding:9px 16px 7px;transform:rotate(-1deg)}
@@ -78,13 +80,20 @@ h3{font-size:29px}.k{margin:-5px 0 0;font-size:17px;line-height:1.2}
 .l{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.l .num{font-size:38px}.l span{font-size:17px;font-weight:700}
 .m{position:absolute;top:10px;right:-9px;background:var(--rust);color:var(--weiss);border:4px solid var(--ink);font:30px/1 Bangers,Impact,sans-serif;padding:5px 12px 2px;transform:rotate(7deg)}
 .none .a{filter:grayscale(1);opacity:.75}
+.rl{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.rl li{display:grid;grid-template-columns:78px 1fr;background:var(--karte);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+.rl .platz{display:grid;place-items:center;font-size:44px;border-right:4px solid var(--ink);background:var(--spur)}
+.rl .erster .platz{background:var(--sun);color:var(--ink)}
+.rl .t{gap:8px}.rl .z{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
+.rl h3{overflow-wrap:anywhere}.rl h3 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:4px}.rl .z .num{font-size:34px}.rl .z span{font-weight:700}
+@media (max-width:600px){.rl li{grid-template-columns:58px 1fr}.rl .platz{font-size:34px}}
 .msg{background:var(--karte);border:4px solid var(--ink);padding:16px;margin-top:30px}
 footer{background:var(--ink);color:var(--paper);padding-block:24px;font-size:17px}
 footer p{margin:0 0 12px;max-width:70ch}
 footer a{color:var(--sun)}
 .r{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none}.r li{display:flex;gap:7px;align-items:center}.r i{width:20px;height:20px;background:var(--r);border:2px solid var(--paper)}
 </style>
-<div class="tools"><nav class="in spieler" id="spieler" aria-label="Spieler"></nav><div class="in filter">
+<div class="tools" id="tools"><nav class="in spieler" id="spieler" aria-label="Ansicht"></nav><div class="in filter">
 <label for="q">Suche<input id="q" type="search" placeholder="Name oder Klasse"></label>
 <label for="g">Gruppieren<select id="g"><option value="spiel">Nach Spiel</option><option value="status">Nach Status</option><option value="">Keine Gruppen</option></select></label>
 <label for="s">Sortieren<select id="s"><option value="name">Name</option><option value="spiel">Spiel</option><option value="level">Level</option><option value="pct">Fortschritt</option></select></label>
@@ -138,25 +147,41 @@ function draw(){
 }
 try{const v=JSON.parse(localStorage.getItem('mlj'));if(v){$('g').value=v[0];$('s').value=v[1];desc=v[2]}}catch{}
 $('q').oninput=$('g').onchange=$('s').onchange=()=>{if(all.length)draw()};$('d').onclick=()=>{desc=!desc;if(all.length)draw()};
-// Der Spieler steht in der Adresse (?spieler=andre), ohne oder mit unbekannter Angabe gilt der erste aus spieler.csv
-const gewaehlt=()=>{const id=(new URLSearchParams(location.search).get('spieler')||'').toLowerCase();return leute.find(p=>p.id===id)||leute[0]};
+// Die Ansicht steht in der Adresse: ?spieler=andre oder ?ansicht=rangliste, sonst gilt der erste aus spieler.csv
+const RANG={},gewaehlt=()=>{const u=new URLSearchParams(location.search);if(u.get('ansicht')==='rangliste')return RANG;
+ const id=(u.get('spieler')||'').toLowerCase();return leute.find(p=>p.id===id)||leute[0]};
 const fehler=e=>{const m=document.createElement('p');m.className='msg';m.textContent='Die Daten konnten nicht geladen werden ('+e.message+'). Lokal braucht die Seite einen kleinen Webserver, ein Doppelklick auf die Datei reicht nicht.';$('list').replaceChildren(m)};
 const schluessel=c=>c.spiel+'|'+c.name;
+async function levelVon(p){
+ const datei=`level/${encodeURIComponent(p.id)}.csv`,ls=await load(datei);
+ const lv=new Map(ls.map(l=>[schluessel(l),l.level])),bekannt=new Set(chars.map(schluessel)),fremd=ls.find(l=>!bekannt.has(schluessel(l)));
+ if(fremd)throw Error(`Unbekannter Charakter „${fremd.name}“ (${fremd.spiel}) in ${datei}`);
+ return chars.map(c=>{const level=Math.min(c.max,Math.max(0,parseInt(lv.get(schluessel(c)))||0));return{...c,level,pct:level/c.max*100,done:level===c.max}});
+}
+const zahl=v=>v.toLocaleString('de-DE'),summe=xs=>{const level=xs.reduce((t,x)=>t+x.level,0),max=xs.reduce((t,x)=>t+x.max,0);return{level,max,fertig:xs.filter(x=>x.done).length,anzahl:xs.length,pct:max?level/max*100:0}};
+const tafel=(titel,m)=>{$('wer').textContent=titel;$('done').textContent=m?m.fertig:'–';$('of').textContent=m?'von '+m.anzahl:'';$('sum').textContent=m?`${zahl(m.level)} von ${zahl(m.max)} Leveln geschafft.`:'';$('tot').style.width=(m?m.pct:0)+'%'};
+// Es zählt die Summe aller Level, bei Gleichstand die Zahl der Charaktere auf Maximallevel, sonst wird der Platz geteilt
+async function rangliste(){
+ const erg=await Promise.allSettled(leute.map(levelVon));if(wer!==RANG)return;
+ const xs=[],kaputt=[];erg.forEach((e,i)=>e.status==='fulfilled'?xs.push({p:leute[i],alle:e.value,...summe(e.value)}):kaputt.push(e.reason));
+ if(!xs.length)throw kaputt[0];
+ xs.sort((a,b)=>b.level-a.level||b.fertig-a.fertig||a.p.name.localeCompare(b.p.name,'de'));
+ xs.forEach((x,i)=>{const v=xs[i-1];x.platz=v&&v.level===x.level&&v.fertig===x.fertig?v.platz:i+1});
+ tafel('Alle zusammen',summe(xs.flatMap(x=>x.alle)));
+ $('list').innerHTML=`<section><div class="gh"><h2>Rangliste</h2><span>nach Summe aller Level</span></div><ol class="rl">${xs.map(x=>`<li class="${x.platz===1&&x.level?'erster':''}" style="--r:${rar(x)[2]}"><b class="num platz" aria-label="Platz ${x.platz}">${x.platz}</b><div class="t"><div class="z"><h3><a href="?spieler=${encodeURIComponent(x.p.id)}">${esc(x.p.name)}</a></h3><span><b class="num">${zahl(x.level)}</b> Level</span></div><div class="bar"><i style="width:${x.pct}%"></i></div><div class="z"><span>${x.fertig} von ${x.anzahl} auf Maximallevel</span><span>${x.pct.toLocaleString('de-DE',{maximumFractionDigits:1})} %</span></div></div></li>`).join('')}</ol>${kaputt.map(e=>`<p class="msg">Nicht in der Rangliste: ${esc(e.message)}</p>`).join('')}</section>`;
+}
 async function zeige(){
- const p=wer=gewaehlt();
- $('spieler').innerHTML=leute.map(x=>`<a href="?spieler=${encodeURIComponent(x.id)}"${x===p?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
+ const p=wer=gewaehlt(),rang=p===RANG,titel=rang?'Rangliste':p.name,link=(u,n,an,k='')=>`<a href="${u}"${k}${an?' aria-current="page"':''}>${esc(n)}</a>`;
+ $('spieler').innerHTML=leute.map(x=>link('?spieler='+encodeURIComponent(x.id),x.name,x===p)).join('')+link('?ansicht=rangliste','Rangliste',rang,' class="rang"');
+ $('tools').classList.toggle('nur-modus',rang);document.title=titel+' | Max-Level-Jagd';
  try{
-  const datei=`level/${encodeURIComponent(p.id)}.csv`,ls=await load(datei);if(p!==wer)return; // inzwischen wurde jemand anderes gewählt
-  const lv=new Map(ls.map(l=>[schluessel(l),l.level])),bekannt=new Set(chars.map(schluessel)),fremd=ls.find(l=>!bekannt.has(schluessel(l)));
-  if(fremd)throw Error(`Unbekannter Charakter „${fremd.name}“ (${fremd.spiel}) in ${datei}`);
-  all=chars.map(c=>{const level=Math.min(c.max,Math.max(0,parseInt(lv.get(schluessel(c)))||0));return{...c,level,pct:level/c.max*100,done:level===c.max}});
-  const n=all.filter(x=>x.done).length,a=all.reduce((t,x)=>t+x.level,0),b=all.reduce((t,x)=>t+x.max,0),f=v=>v.toLocaleString('de-DE');
-  document.title=p.name+' | Max-Level-Jagd';$('wer').textContent=p.name;
-  $('done').textContent=n;$('of').textContent='von '+all.length;$('sum').textContent=`${f(a)} von ${f(b)} Leveln geschafft.`;$('tot').style.width=a/b*100+'%';draw();
- }catch(e){if(p!==wer)return;all=[];document.title='Max-Level-Jagd';$('wer').textContent=p.name;$('done').textContent='–';$('of').textContent=$('sum').textContent='';$('tot').style.width=0;fehler(e)}
+  if(rang){all=[];return await rangliste()}
+  const xs=await levelVon(p);if(p!==wer)return; // inzwischen wurde etwas anderes gewählt
+  all=xs;tafel(p.name,summe(all));draw();
+ }catch(e){if(p!==wer)return;all=[];tafel(titel);fehler(e)}
 }
 // Wechsel ohne Neuladen, Klicks für einen neuen Tab bleiben normale Links
-$('spieler').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
+$('spieler').onclick=$('list').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
  if(!a.hasAttribute('aria-current'))history.pushState(null,'',a.href);zeige();$('spieler').querySelector('[aria-current]').focus()};
 onpopstate=()=>{if(leute.length)zeige()};
 Promise.all([load('spiele.csv'),load('charaktere.csv'),load('spieler.csv')]).then(([gs,cs,ps])=>{
