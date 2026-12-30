@@ -25,7 +25,7 @@ document.documentElement.dataset.modus=v==='tag'||v==='nacht'?v:w.matches?'nacht
 @font-face{font-family:Bangers;font-weight:400;font-display:swap;src:url(fonts/bangers-400.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:500;font-display:swap;src:url(fonts/barlow-condensed-500.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
-:root{--ink:#17110c;--paper:#fff3d6;--sun:#ffc21a;--rust:#d9501e;--weiss:#fff;--raster:#0004;--schatten:#0003;
+:root{--ink:#17110c;--paper:#fff3d6;--sun:#ffc21a;--rust:#d9501e;--marke:#c8481a;--weiss:#fff;--raster:#0004;--schatten:#0003;
 --stufe-100:#ff9a1f;--stufe-75:#a95bd6;--stufe-50:#3f8fe0;--stufe-25:#59b03c;--stufe-0:#e4dccb;--ground:#8f3d1c;
 --karte:var(--paper);--text:var(--ink);--punkt:#a84c25;--spur:#cdb98f;--banner:url(banner/tag.webp) 40% 50%;color-scheme:light}
 :root[data-modus=nacht]{--ink:#070a12;--ground:#14203a;--karte:#26334d;--text:var(--paper);--punkt:#1d2c4e;--spur:#46546f;--banner:url(banner/nacht.webp) 50% 85%;color-scheme:dark}
@@ -78,7 +78,7 @@ h2{font-size:36px;background:var(--ink);padding:9px 16px 7px;transform:rotate(-1
 .t{padding:10px 12px 13px;display:grid;gap:7px}
 h3{font-size:29px}.k{margin:-5px 0 0;font-size:17px;line-height:1.2}
 .l{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.l .num{font-size:38px}.l span{font-size:17px;font-weight:700}
-.m{position:absolute;top:10px;right:-9px;background:var(--rust);color:var(--weiss);border:4px solid var(--ink);font:30px/1 Bangers,Impact,sans-serif;padding:5px 12px 2px;transform:rotate(7deg)}
+.m{position:absolute;top:10px;right:-9px;background:var(--marke);color:var(--weiss);border:4px solid var(--ink);font:30px/1 Bangers,Impact,sans-serif;padding:5px 12px 2px;transform:rotate(7deg)}
 .none .a{filter:grayscale(1);opacity:.75}
 .rl{list-style:none;margin:0;padding:0;display:grid;gap:18px}
 .rl li{display:grid;grid-template-columns:78px 1fr;background:var(--karte);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
@@ -151,7 +151,7 @@ $('q').oninput=$('g').onchange=$('s').onchange=()=>{if(all.length)draw()};$('d')
 // Die Ansicht steht in der Adresse: ?spieler=andre oder ?ansicht=rangliste, sonst gilt der erste aus spieler.csv
 const RANG={},gewaehlt=()=>{const u=new URLSearchParams(location.search);if(u.get('ansicht')==='rangliste')return RANG;
  const id=(u.get('spieler')||'').toLowerCase();return leute.find(p=>p.id===id)||leute[0]};
-const fehler=e=>{const m=document.createElement('p');m.className='msg';m.textContent='Die Daten konnten nicht geladen werden ('+e.message+'). Lokal braucht die Seite einen kleinen Webserver, ein Doppelklick auf die Datei reicht nicht.';$('list').replaceChildren(m)};
+const fehler=e=>{const m=document.createElement('p');m.className='msg';m.textContent='Die Daten konnten nicht geladen werden ('+e.message+'). '+(location.protocol==='file:'?'Lokal braucht die Seite einen kleinen Webserver, ein Doppelklick auf die Datei reicht nicht.':'Versuch es später noch einmal.');$('list').replaceChildren(m)};
 const schluessel=c=>c.spiel+'|'+c.name;
 async function levelVon(p){
  const datei=`level/${encodeURIComponent(p.id)}.csv`,ls=await load(datei);
