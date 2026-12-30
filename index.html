@@ -145,7 +145,8 @@ function draw(){
  $('d').textContent=desc?'Absteigend':'Aufsteigend';
  try{localStorage.setItem('mlj',JSON.stringify([g,s,desc]))}catch{}
 }
-try{const v=JSON.parse(localStorage.getItem('mlj'));if(v){$('g').value=v[0];$('s').value=v[1];desc=v[2]}}catch{}
+// Gibt es eine gespeicherte Auswahl nicht mehr, gilt die erste Option
+try{const v=JSON.parse(localStorage.getItem('mlj'));if(v){['g','s'].forEach((id,i)=>{const e=$(id);e.value=v[i];if(e.selectedIndex<0)e.selectedIndex=0});desc=v[2]}}catch{}
 $('q').oninput=$('g').onchange=$('s').onchange=()=>{if(all.length)draw()};$('d').onclick=()=>{desc=!desc;if(all.length)draw()};
 // Die Ansicht steht in der Adresse: ?spieler=andre oder ?ansicht=rangliste, sonst gilt der erste aus spieler.csv
 const RANG={},gewaehlt=()=>{const u=new URLSearchParams(location.search);if(u.get('ansicht')==='rangliste')return RANG;
