@@ -13,7 +13,7 @@ Eine statische Seite aus HTML, CSS und JavaScript, ohne Framework und ohne Build
 Die Daten stehen in CSV-Dateien:
 
 - `level/<spieler>.csv`: die Level eines Spielers. Bei 0 oder ohne Level erscheint die Karte als "offen".
-- `spieler.csv`: alle Spieler in der Reihenfolge der Auswahl.
+- `spieler.csv`: alle Spieler. Der erste Eintrag ist die Startansicht.
 - `charaktere.csv`: Charaktere mit Klasse und Bild, für alle gleich.
 - `spiele.csv`: Spiele mit Erscheinungsjahr und Maximallevel.
 

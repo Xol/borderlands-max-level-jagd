@@ -172,7 +172,7 @@ async function rangliste(){
 }
 async function zeige(){
  const p=wer=gewaehlt(),rang=p===RANG,titel=rang?'Rangliste':p.name,link=(u,n,an,k='')=>`<a href="${u}"${k}${an?' aria-current="page"':''}>${esc(n)}</a>`;
- $('spieler').innerHTML=leute.map(x=>link('?spieler='+encodeURIComponent(x.id),x.name,x===p)).join('')+link('?ansicht=rangliste','Rangliste',rang,' class="rang"');
+ $('spieler').innerHTML=[...leute].sort((a,b)=>a.name.localeCompare(b.name,'de')).map(x=>link('?spieler='+encodeURIComponent(x.id),x.name,x===p)).join('')+link('?ansicht=rangliste','Rangliste',rang,' class="rang"');
  $('tools').classList.toggle('nur-modus',rang);document.title=titel+' | Max-Level-Jagd';
  try{
   if(rang){all=[];return await rangliste()}

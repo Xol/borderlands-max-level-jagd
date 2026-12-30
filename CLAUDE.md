@@ -6,7 +6,7 @@ Statische Übersichtsseite für alle spielbaren Charaktere der Borderlands-Reihe
 
 - `index.html`: die komplette Seite aus HTML, CSS und Vanilla JS, ohne Build-Schritt.
 - `charaktere.csv`: `spiel,name,klasse,avatar`. Gemeinsame Liste für alle Spieler.
-- `spieler.csv`: `id,name`. Reihenfolge wie in der Auswahl, der erste Eintrag ist die Startansicht.
+- `spieler.csv`: `id,name`. Der erste Eintrag ist die Startansicht, die Auswahl sortiert selbst nach Alphabet.
 - `level/<id>.csv`: `spiel,name,level`, eine Datei je Spieler. `spiel` und `name` müssen wie in `charaktere.csv` geschrieben sein. Fehlende Zeilen, leere Level und 0 zeigen die Karte als "offen" mit grauem Bild.
 - `spiele.csv`: `id,titel,jahr,maxlevel`. Steigt ein Maximallevel, genügt die Änderung hier.
 - `avatars/`: Charakterbilder als `spiel-name.webp`, 480 px breit.
