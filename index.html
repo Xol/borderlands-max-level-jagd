@@ -43,22 +43,27 @@ h1{font-size:clamp(46px,8vw,84px);align-self:flex-start;color:var(--paper);-webk
 .sign{background:var(--karte);border:5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:14px 20px;width:min(100%,370px);transform:rotate(1deg)}
 .sign .num{font-size:60px}.sign .num small{font-size:28px}
 .sign p{margin:4px 0 8px;font-weight:700}
+.sign .wer{font:28px/1 Bangers,Impact,sans-serif;letter-spacing:.02em;margin:0 0 6px;overflow-wrap:anywhere}.sign .wer:empty{display:none}
 .bar{height:16px;border:3px solid var(--ink);background:var(--spur)}.bar i{display:block;height:100%;background:var(--r,var(--rust))}
 .sign .hint{margin:8px 0 0;font-size:16px;font-weight:500}
 </style>
 <header>
 <div class="in"><h1>Max-Level-Jagd</h1>
-<div class="sign"><div class="num"><span id="done">–</span> <small id="of"></small></div><p>auf Maximallevel</p><div class="bar"><i id="tot" style="width:0"></i></div><p class="hint"><span id="sum"></span></p></div></div>
+<div class="sign"><p class="wer" id="wer"></p><div class="num"><span id="done">–</span> <small id="of"></small></div><p>auf Maximallevel</p><div class="bar"><i id="tot" style="width:0"></i></div><p class="hint"><span id="sum"></span></p></div></div>
 </header>
 <style>
 .tools{background:var(--ink);color:var(--paper)}
-.tools .in{display:flex;flex-wrap:wrap;gap:12px 20px;padding-block:14px;align-items:end}
+.tools .filter{display:flex;flex-wrap:wrap;gap:12px 20px;padding-block:14px;align-items:end}
+.spieler{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}
+.spieler a{font:26px/1 Bangers,Impact,sans-serif;letter-spacing:.02em;color:var(--paper);text-decoration:none;border:3px solid var(--paper);padding:9px 16px 7px}
+.spieler a:hover{text-decoration:underline}
+.spieler a[aria-current]{background:var(--sun);border-color:var(--sun);color:var(--ink)}
 .tools label{display:grid;gap:3px;flex:1 1 150px;font-size:16px}
 .tools input,.tools select,.tools button{font:700 18px "Barlow Condensed","Arial Narrow",sans-serif;height:46px;border:3px solid var(--paper);border-radius:0;background:var(--karte);color:var(--text);padding:0 10px;width:100%}
 .tools button{flex:0 1 150px;background:var(--sun);border-color:var(--sun);color:var(--ink);cursor:pointer}
 .tools #modus{background:none;border-color:var(--paper);color:var(--paper)}
 .tools ::placeholder{color:inherit;opacity:.7}
-@media (max-width:600px){.tools #modus{flex-grow:1}}
+@media (max-width:600px){.tools #modus{flex-grow:1}.spieler{gap:8px}.spieler a{flex:1 0 auto;text-align:center;font-size:22px;padding-inline:8px}}
 main{padding-block:10px 50px;min-height:50vh;background:radial-gradient(var(--punkt) 22%,transparent 24%) 0 0/14px 14px}
 .gh{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:34px 0 16px;color:var(--paper)}
 h2{font-size:36px;background:var(--ink);padding:9px 16px 7px;transform:rotate(-1deg)}
@@ -79,7 +84,7 @@ footer p{margin:0 0 12px;max-width:70ch}
 footer a{color:var(--sun)}
 .r{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;list-style:none}.r li{display:flex;gap:7px;align-items:center}.r i{width:20px;height:20px;background:var(--r);border:2px solid var(--paper)}
 </style>
-<div class="tools"><div class="in">
+<div class="tools"><nav class="in spieler" id="spieler" aria-label="Spieler"></nav><div class="in filter">
 <label for="q">Suche<input id="q" type="search" placeholder="Name oder Klasse"></label>
 <label for="g">Gruppieren<select id="g"><option value="spiel">Nach Spiel</option><option value="status">Nach Status</option><option value="">Keine Gruppen</option></select></label>
 <label for="s">Sortieren<select id="s"><option value="name">Name</option><option value="spiel">Spiel</option><option value="level">Level</option><option value="pct">Fortschritt</option></select></label>
@@ -114,7 +119,7 @@ const load=async u=>{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Er
 const rar=x=>RAR.find(r=>x.pct>=r[0]);
 $('leg').innerHTML=RAR.map(r=>`<li style="--r:${r[2]}"><i></i>${r[1]}</li>`).join('');
 
-let all=[],games=[],desc=false;
+let all=[],games=[],chars=[],leute=[],wer=null,desc=false;
 const card=x=>`<article class="c ${x.level?'':'none'}" style="--r:${rar(x)[2]}"><div class="a" data-src="${esc(x.avatar)}" data-symbol="${esc(symbol(x.klasse))}" data-name="${esc(x.name)}"></div>${x.done?'<div class="m">Max!</div>':''}<div class="t"><h3>${esc(x.name)}</h3><p class="k">${esc(x.klasse)}${$('g').value==='spiel'?'':'<br>'+esc(x.g.titel)}</p><div class="l">${x.level?`<b class="num">${x.level}</b><span>von ${x.max}</span>`:'<b class="num">–</b><span>offen</span>'}</div><div class="bar"><i style="width:${x.pct}%"></i></div></div></article>`;
 const STATUS=['Maximallevel','Unterwegs','Offen'],status=x=>STATUS[x.done?0:x.level?1:2];
 function draw(){
@@ -132,12 +137,33 @@ function draw(){
  try{localStorage.setItem('mlj',JSON.stringify([g,s,desc]))}catch{}
 }
 try{const v=JSON.parse(localStorage.getItem('mlj'));if(v){$('g').value=v[0];$('s').value=v[1];desc=v[2]}}catch{}
-$('q').oninput=$('g').onchange=$('s').onchange=draw;$('d').onclick=()=>{desc=!desc;draw()};
-Promise.all([load('spiele.csv'),load('charaktere.csv')]).then(([gs,cs])=>{
- games=gs;all=cs.map(c=>{const gi=gs.findIndex(g=>g.id===c.spiel);if(gi<0)throw Error(`Unbekanntes Spiel „${c.spiel}“ bei ${c.name}`);
-  const max=+gs[gi].maxlevel,level=Math.min(max,parseInt(c.level)||0);return{...c,g:gs[gi],gi,max,level,pct:level/max*100,done:level===max}});
- const n=all.filter(x=>x.done).length,a=all.reduce((t,x)=>t+x.level,0),b=all.reduce((t,x)=>t+x.max,0),f=v=>v.toLocaleString('de-DE');
- $('done').textContent=n;$('of').textContent='von '+all.length;$('sum').textContent=`${f(a)} von ${f(b)} Leveln geschafft.`;$('tot').style.width=a/b*100+'%';draw();
-}).catch(e=>{const m=document.createElement('p');m.className='msg';m.textContent='Die Daten konnten nicht geladen werden ('+e.message+'). Lokal braucht die Seite einen kleinen Webserver, ein Doppelklick auf die Datei reicht nicht.';$('list').replaceChildren(m)});
+$('q').oninput=$('g').onchange=$('s').onchange=()=>{if(all.length)draw()};$('d').onclick=()=>{desc=!desc;if(all.length)draw()};
+// Der Spieler steht in der Adresse (?spieler=andre), ohne oder mit unbekannter Angabe gilt der erste aus spieler.csv
+const gewaehlt=()=>{const id=(new URLSearchParams(location.search).get('spieler')||'').toLowerCase();return leute.find(p=>p.id===id)||leute[0]};
+const fehler=e=>{const m=document.createElement('p');m.className='msg';m.textContent='Die Daten konnten nicht geladen werden ('+e.message+'). Lokal braucht die Seite einen kleinen Webserver, ein Doppelklick auf die Datei reicht nicht.';$('list').replaceChildren(m)};
+const schluessel=c=>c.spiel+'|'+c.name;
+async function zeige(){
+ const p=wer=gewaehlt();
+ $('spieler').innerHTML=leute.map(x=>`<a href="?spieler=${encodeURIComponent(x.id)}"${x===p?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
+ try{
+  const datei=`level/${encodeURIComponent(p.id)}.csv`,ls=await load(datei);if(p!==wer)return; // inzwischen wurde jemand anderes gewählt
+  const lv=new Map(ls.map(l=>[schluessel(l),l.level])),bekannt=new Set(chars.map(schluessel)),fremd=ls.find(l=>!bekannt.has(schluessel(l)));
+  if(fremd)throw Error(`Unbekannter Charakter „${fremd.name}“ (${fremd.spiel}) in ${datei}`);
+  all=chars.map(c=>{const level=Math.min(c.max,Math.max(0,parseInt(lv.get(schluessel(c)))||0));return{...c,level,pct:level/c.max*100,done:level===c.max}});
+  const n=all.filter(x=>x.done).length,a=all.reduce((t,x)=>t+x.level,0),b=all.reduce((t,x)=>t+x.max,0),f=v=>v.toLocaleString('de-DE');
+  document.title=p.name+' | Max-Level-Jagd';$('wer').textContent=p.name;
+  $('done').textContent=n;$('of').textContent='von '+all.length;$('sum').textContent=`${f(a)} von ${f(b)} Leveln geschafft.`;$('tot').style.width=a/b*100+'%';draw();
+ }catch(e){if(p!==wer)return;all=[];document.title='Max-Level-Jagd';$('wer').textContent=p.name;$('done').textContent='–';$('of').textContent=$('sum').textContent='';$('tot').style.width=0;fehler(e)}
+}
+// Wechsel ohne Neuladen, Klicks für einen neuen Tab bleiben normale Links
+$('spieler').onclick=e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
+ if(!a.hasAttribute('aria-current'))history.pushState(null,'',a.href);zeige();$('spieler').querySelector('[aria-current]').focus()};
+onpopstate=()=>{if(leute.length)zeige()};
+Promise.all([load('spiele.csv'),load('charaktere.csv'),load('spieler.csv')]).then(([gs,cs,ps])=>{
+ if(!ps.length)throw Error('spieler.csv ist leer');
+ games=gs;leute=ps.map(p=>({...p,id:p.id.toLowerCase()}));
+ chars=cs.map(c=>{const gi=gs.findIndex(g=>g.id===c.spiel);if(gi<0)throw Error(`Unbekanntes Spiel „${c.spiel}“ bei ${c.name}`);return{...c,g:gs[gi],gi,max:+gs[gi].maxlevel}});
+ return zeige();
+}).catch(fehler);
 }
 </script></body></html>

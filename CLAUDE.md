@@ -5,7 +5,9 @@ Statische Übersichtsseite für alle spielbaren Charaktere der Borderlands-Reihe
 ## Aufbau
 
 - `index.html`: die komplette Seite aus HTML, CSS und Vanilla JS, ohne Build-Schritt.
-- `charaktere.csv`: `spiel,name,klasse,level,avatar`. Ein leeres Level zeigt die Karte als "offen" mit grauem Bild.
+- `charaktere.csv`: `spiel,name,klasse,avatar`. Gemeinsame Liste für alle Spieler.
+- `spieler.csv`: `id,name`. Reihenfolge wie in der Auswahl, der erste Eintrag ist die Startansicht.
+- `level/<id>.csv`: `spiel,name,level`, eine Datei je Spieler. `spiel` und `name` müssen wie in `charaktere.csv` geschrieben sein. Fehlende Zeilen, leere Level und 0 zeigen die Karte als "offen" mit grauem Bild.
 - `spiele.csv`: `id,titel,jahr,maxlevel`. Steigt ein Maximallevel, genügt die Änderung hier.
 - `avatars/`: Charakterbilder als `spiel-name.webp`, 480 px breit.
 - `klassen/`: ein SVG je Klasse, Dateiname in Kleinbuchstaben mit Bindestrichen (`eigene-klasse.svg`).
@@ -21,7 +23,8 @@ Lokal starten, weil `fetch` einen Webserver braucht:
 ## Regeln
 
 - Werte aus den CSVs vor der Ausgabe mit `esc()` escapen. Der Parser akzeptiert Komma und Semikolon.
-- Jeder Charakter hat genau eine Karte. Bei mehreren Spielständen zählt das höchste Level.
+- Der Spieler steht in der Adresse (`?spieler=andre`). Neue Spieler brauchen eine Zeile in `spieler.csv` und eine Datei in `level/`, die `id` in Kleinbuchstaben.
+- Jeder Charakter hat je Spieler genau eine Karte. Bei mehreren Spielständen zählt das höchste Level.
 - Bildquelle je Karte: Avatar aus der CSV, sonst Klassensymbol, sonst neutraler Schild.
 - Farben als Variablen in `:root` und `:root[data-modus=nacht]` pflegen und jede Änderung an der Optik in beiden Modi prüfen.
 - Alle Ressourcen liegen im Repo. Beim Aufruf der Seite gehen keine Anfragen an Dritte.

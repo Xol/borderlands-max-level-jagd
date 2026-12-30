@@ -1,6 +1,6 @@
 # Max-Level-Jagd
 
-Alle spielbaren Charaktere der Borderlands-Reihe und mein Weg, jeden davon auf das Maximallevel zu bringen.
+Alle spielbaren Charaktere der Borderlands-Reihe und unser Weg, jeden davon auf das Maximallevel zu bringen. Jeder Spieler hat eine eigene Ansicht mit eigener Adresse, zum Beispiel `bl.nerdbau.de/?spieler=andre`.
 
 **Zur Seite: [bl.nerdbau.de](https://bl.nerdbau.de/)**
 
@@ -10,10 +10,14 @@ Eine statische Seite aus HTML, CSS und JavaScript, ohne Framework und ohne Build
 
 ## Level pflegen
 
-Die Daten stehen in zwei CSV-Dateien:
+Die Daten stehen in CSV-Dateien:
 
-- `charaktere.csv`: Charaktere mit Klasse, Level und Bild. Ohne Level erscheint die Karte als "offen".
+- `level/<spieler>.csv`: die Level eines Spielers. Bei 0 oder ohne Level erscheint die Karte als "offen".
+- `spieler.csv`: alle Spieler in der Reihenfolge der Auswahl.
+- `charaktere.csv`: Charaktere mit Klasse und Bild, für alle gleich.
 - `spiele.csv`: Spiele mit Erscheinungsjahr und Maximallevel.
+
+Neuer Spieler: Zeile in `spieler.csv` ergänzen, eine vorhandene Datei in `level/` unter der neuen `id` kopieren und die Level anpassen.
 
 ## Lokal starten
 
